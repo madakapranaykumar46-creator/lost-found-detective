@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with isolated email PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "ItemReport": {
+      "title": "ItemReport",
+      "description": "Public lost or found item report with structured Gemini AI visual analysis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportType": { "type": "string", "enum": ["lost", "found"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "eventDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "location": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "aiCategory": { "type": "string", "maxLength": 60 },
+        "aiPrimaryColor": { "type": "string", "maxLength": 60 },
+        "aiCharacteristics": { "type": "array" },
+        "aiCondition": { "type": "string", "maxLength": 80 },
+        "aiBrandOrText": { "type": "string", "maxLength": 120 },
+        "aiVerificationPrompts": { "type": "array" },
+        "aiAnalyzed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["open", "matched", "recovered"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "reportType",
+        "title",
+        "category",
+        "description",
+        "eventDate",
+        "location",
+        "imageUrl",
+        "aiCategory",
+        "aiPrimaryColor",
+        "aiCharacteristics",
+        "aiCondition",
+        "aiBrandOrText",
+        "aiVerificationPrompts",
+        "aiAnalyzed",
+        "status",
+        "visibility",
+        "reporterId",
+        "reporterDisplayName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiMatch": {
+      "title": "AiMatch",
+      "description": "Gemini Smart Matching Agent comparison between a lost report and a found report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostItemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundItemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostItemTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "foundItemTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "score": { "type": "number" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "explanation": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "matchingSignals": { "type": "array" },
+        "discrepancies": { "type": "array" },
+        "verificationQuestions": { "type": "array" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "status": { "type": "string", "enum": ["pending_review", "claimed", "dismissed", "recovered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "lostItemId",
+        "foundItemId",
+        "lostItemTitle",
+        "foundItemTitle",
+        "score",
+        "confidence",
+        "explanation",
+        "matchingSignals",
+        "discrepancies",
+        "verificationQuestions",
+        "ownerId",
+        "visibility",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OwnershipClaim": {
+      "title": "OwnershipClaim",
+      "description": "Private ownership claim with confidential verification answers visible only to the claimant and verified admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "itemType": { "type": "string", "enum": ["lost", "found"] },
+        "matchedItemId": { "type": "string", "maxLength": 128 },
+        "claimantId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "claimantEmail": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "ownershipQuestions": { "type": "array" },
+        "privateAnswers": { "type": "array" },
+        "proofNotes": { "type": "string", "maxLength": 1000 },
+        "aiVerificationScore": { "type": "number" },
+        "aiVerificationSummary": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "verified", "rejected", "recovered"] },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "itemId",
+        "itemTitle",
+        "itemType",
+        "matchedItemId",
+        "claimantId",
+        "claimantName",
+        "claimantEmail",
+        "ownershipQuestions",
+        "privateAnswers",
+        "proofNotes",
+        "aiVerificationScore",
+        "aiVerificationSummary",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Private notification for matches, claim verification updates, and recoveries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["match_found", "claim_submitted", "claim_verified", "claim_rejected", "item_recovered"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "relatedItemId": { "type": "string", "maxLength": 128 },
+        "relatedClaimId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "message", "relatedItemId", "relatedClaimId", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated to owner and verified admin."
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Public lost and found reports without PII or private answers."
+    },
+    "/aiMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/AiMatch" },
+      "description": "Gemini Smart Matching Agent comparison records."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/OwnershipClaim" },
+      "description": "Private ownership verification claims restricted to claimant and admin."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Private per-user notifications."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lost & Found Detective",
+  "description": "AI-powered lost and found item recovery dashboard with Gemini multimodal photograph analysis, smart matching, private ownership verification, and claim management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
